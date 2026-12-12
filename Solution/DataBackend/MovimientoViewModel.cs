@@ -28,6 +28,7 @@ namespace DataBackend
         /// <summary>
         /// Tipo de movimiento - TblParametros - 6: Retiro / 7: Depósito.
         /// </summary>
+        [Required(ErrorMessage = "El tipo de movimiento es obligatorio")]
         [Range(6, 7, ErrorMessage = "El valor debe ser 6: Retiro 7: Depósito")]
         public int? NTipoMovimiento { get; set; }
 
@@ -40,6 +41,9 @@ namespace DataBackend
         /// Valor del movimiento.
         /// </summary>
         [Required(ErrorMessage = "El valore del movimiento es obligatorio")]
+        [Range(typeof(decimal), "0.01", "999999999999.99",
+            ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true,
+            ErrorMessage = "El valor del movimiento debe ser mayor a cero")]
         public decimal? NValor { get; set; }
 
         /// <summary>

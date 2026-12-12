@@ -2,6 +2,7 @@
 using DataBackend;
 using RepositoryBackEnd.Cuenta;
 using RepositoryBackEnd.Movimiento;
+using SharedBackEnd;
 using System.ComponentModel.DataAnnotations;
 
 namespace ServicesBackEnd.Movimiento
@@ -22,6 +23,16 @@ namespace ServicesBackEnd.Movimiento
             if (Movimiento.NIdCuenta == null)
             {
                 throw new ValidationException("La cuenta es obligatoria");
+            }
+
+            if (Movimiento.NValor is not > 0)
+            {
+                throw new ValidationException("El valor del movimiento debe ser mayor a cero");
+            }
+
+            if (Movimiento.NTipoMovimiento != (int)Tipo_Movimiento.RETIRO && Movimiento.NTipoMovimiento != (int)Tipo_Movimiento.DEPOSITO)
+            {
+                throw new ValidationException("El tipo de movimiento debe ser 6: Retiro o 7: Depósito");
             }
 
             var movimientoEntity = _mapper.Map<MovimientoViewModel>(Movimiento);

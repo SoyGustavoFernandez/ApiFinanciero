@@ -59,7 +59,6 @@ namespace RepositoryBackEnd.Cuenta
                 {
                     NIdCliente = c.NIdCliente,
                     NIdPersona = c.NIdPersona,
-                    SClave = c.SClave,
                     LVigente = c.LVigente
                 })
                 .FirstOrDefaultAsync();

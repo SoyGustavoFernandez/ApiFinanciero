@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace DataBackend
 {
@@ -20,8 +21,9 @@ namespace DataBackend
         public int? NIdPersona { get; set; }
 
         /// <summary>
-        /// Contraseña del Cliente.
+        /// Contraseña del Cliente. Solo de entrada: las consultas no la cargan.
         /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         [Required(ErrorMessage = "La clave es obligatoria")]
         [StringLength(200, ErrorMessage = "Se acepta máximo 200 caracteres")]
         public string? SClave { get; set; }

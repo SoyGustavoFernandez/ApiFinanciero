@@ -24,10 +24,6 @@ public partial class RetoBackendContext : DbContext
 
     public virtual DbSet<TblPersona> TblPersonas { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-
-        => optionsBuilder.UseSqlServer("Server=GUSTAVO-FERNAND\\LOCALHOST;Database=RetoBackend;User=sa;Password=alumno;Encrypt=False");
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<TblCliente>(entity =>

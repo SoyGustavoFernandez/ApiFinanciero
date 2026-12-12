@@ -1,6 +1,7 @@
 using AutoMapper;
 using DataBackend.Models;
 using DependencyInjectionBackEnd;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using ServicesBackEnd;
 
@@ -21,11 +22,18 @@ builder.Services.AddSingleton(mapper);
 
 DependencyInjectionConfiguration.ConfigureDependencyInjection(builder.Services);
 
-builder.Services.AddDbContext<RetoBackendContext>();
+var connectionString = builder.Configuration.GetConnectionString("RetoBackend");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException("Falta la cadena de conexión 'ConnectionStrings:RetoBackend'. Ver README.md.");
+}
+
+builder.Services.AddDbContext<RetoBackendContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Reto Backend", Version = "v1", Contact = new OpenApiContact { Name = "Gustavo Fern�ndez Saavedra", Email = "soyGustavoFernandez@gmail.com", Url = new Uri("https://www.linkedin.com/in/gustavofernandezsaavedra") } });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Reto Backend", Version = "v1", Contact = new OpenApiContact { Name = "Gustavo Fernández Saavedra", Email = "soyGustavoFernandez@gmail.com", Url = new Uri("https://www.linkedin.com/in/gustavofernandezsaavedra") } });
 });
 
 var app = builder.Build();

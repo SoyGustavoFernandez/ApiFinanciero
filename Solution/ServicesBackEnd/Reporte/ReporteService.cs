@@ -61,8 +61,7 @@ namespace ServicesBackEnd.Reporte
                     SNombres = persona.SNombres,
                     NIdPersona = persona.NIdPersona,
                     NIdCliente = cliente.NIdCliente,
-                    LVigente = cliente.LVigente,
-                    SClave = cliente.SClave
+                    LVigente = cliente.LVigente
                 };
                 estadoCuenta.Cuentas.Add(new CuentaMovimientoViewModel
                 {

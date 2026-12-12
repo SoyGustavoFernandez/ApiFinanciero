@@ -21,7 +21,6 @@ namespace RepositoryBackEnd.Cliente
                 {
                     NIdCliente = p.NIdCliente,
                     NIdPersona = p.NIdPersona,
-                    SClave = p.SClave,
                     LVigente = p.LVigente
                 })
                 .ToListAsync();
@@ -37,7 +36,6 @@ namespace RepositoryBackEnd.Cliente
                 {
                     NIdCliente = p.NIdCliente,
                     NIdPersona = p.NIdPersona,
-                    SClave = p.SClave,
                     LVigente = p.LVigente
                 })
                 .FirstOrDefaultAsync();
@@ -72,7 +70,6 @@ namespace RepositoryBackEnd.Cliente
                 .Select(c => new ClienteViewModel
                 {
                     NIdCliente = c.NIdCliente,
-                    SClave = c.SClave,
                     LVigente = c.LVigente,
                     CDireccion = Persona.CDireccion,
                     SNombres = Persona.SNombres,
