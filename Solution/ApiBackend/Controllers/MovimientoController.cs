@@ -36,9 +36,8 @@ namespace ApiBackend.Controllers
             }
             catch (Exception ex)
             {
-                string message = $"Error interno del servidor: {ex.InnerException}";
-                LoggerManager.LogError(message);
-                return StatusCode(500, message);
+                LoggerManager.LogError($"Error interno del servidor: {ex}");
+                return StatusCode(500, "Error interno del servidor");
             }
         }
 
@@ -59,9 +58,8 @@ namespace ApiBackend.Controllers
             }
             catch (Exception ex)
             {
-                string message = $"Error interno del servidor: {ex.InnerException}";
-                LoggerManager.LogError(message);
-                return StatusCode(500, message);
+                LoggerManager.LogError($"Error interno del servidor: {ex}");
+                return StatusCode(500, "Error interno del servidor");
             }
         }
 
@@ -77,9 +75,8 @@ namespace ApiBackend.Controllers
             }
             catch (Exception ex)
             {
-                string message = $"Error interno del servidor: {ex.InnerException}";
-                LoggerManager.LogError(message);
-                return StatusCode(500, message);
+                LoggerManager.LogError($"Error interno del servidor: {ex}");
+                return StatusCode(500, "Error interno del servidor");
             }
         }
     }

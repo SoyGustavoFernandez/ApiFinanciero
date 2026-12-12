@@ -33,7 +33,7 @@ builder.Services.AddDbContext<RetoBackendContext>(options => options.UseSqlServe
 
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Reto Backend", Version = "v1", Contact = new OpenApiContact { Name = "Gustavo Fernández Saavedra", Email = "soyGustavoFernandez@gmail.com", Url = new Uri("https://www.linkedin.com/in/gustavofernandezsaavedra") } });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Reto Backend", Version = "v1", Contact = new OpenApiContact { Name = "Gustavo Fernández Saavedra", Email = "soyGustavoFernandez@gmail.com", Url = new Uri("https://www.linkedin.com/in/soygustavofernandez/") } });
 });
 
 var app = builder.Build();

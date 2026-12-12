@@ -9,7 +9,10 @@ namespace LoggingBackEnd
 
         static LoggerManager()
         {
-            XmlConfigurator.Configure();
+            var repository = LogManager.GetRepository(typeof(LoggerManager).Assembly);
+            var configFile = new FileInfo(Path.Combine(AppContext.BaseDirectory, "log4net.config"));
+
+            XmlConfigurator.Configure(repository, configFile);
         }
 
         public static void LogInfo(string message)

@@ -1,4 +1,5 @@
 ﻿using DataBackend;
+using LoggingBackEnd;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ServicesBackEnd.Reporte;
@@ -30,7 +31,8 @@ namespace ApiBackend.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, $"Error interno del servidor: {ex.InnerException}");
+                LoggerManager.LogError($"Error interno del servidor: {ex}");
+                return StatusCode(500, "Error interno del servidor");
             }
         }
     }

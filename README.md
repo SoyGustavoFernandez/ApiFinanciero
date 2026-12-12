@@ -54,6 +54,8 @@ Swagger queda disponible en https://localhost:7224/swagger.
 
 Si es la primera vez que usas HTTPS en local, confía en el certificado de desarrollo con `dotnet dev-certs https --trust`.
 
+Los logs se escriben en `C:\logRetoGF`. La ruta se cambia en `Solution/LoggingBackEnd/log4net.config`.
+
 ## 🔗 Endpoints
 
 | Método | Ruta | Descripción |
